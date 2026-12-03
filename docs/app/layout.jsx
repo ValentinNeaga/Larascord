@@ -16,10 +16,11 @@ export default async function RootLayout({ children }) {
       <Head />
       <body>
         <Layout
-          navbar={<Navbar logo={<span>Larascord</span>} projectLink="https://github.com/JakyeRU/Larascord" />}
-          footer={<Footer>Larascord © 2023 by Jakye</Footer>}
+          navbar={<Navbar logo={<span>Larascord</span>} projectLink="https://github.com/ValentinNeaga/Larascord" />}
+          footer={<Footer>Larascord © 2026 Valentin Neaga</Footer>}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/JakyeRU/Larascord/blob/main/docs"
+          docsRepositoryBase="https://github.com/ValentinNeaga/Larascord/blob/main/docs"
+          copyPageButton={false}
         >
           {children}
         </Layout>

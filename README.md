@@ -23,7 +23,7 @@
     <a href="#installation">Installation</a> ·
     <a href="#features">Features</a> ·
     <a href="#limiting-access">Limiting Access</a> ·
-    <a href="https://larascord.jakye.me">Documentation</a> ·
+    <a href="https://larascord.valentinneaga.ro">Documentation</a> ·
     <a href="#version-compatibility">Version Compatibility</a>
 </p>
 
@@ -83,10 +83,10 @@ The same checks are available in gates and policies:
 Gate::define('moderate', fn (User $user) => $user->hasDiscordRole('81384788765712384', '1027372845372432384'));
 ```
 
-Results are cached for 5 minutes, so Discord is not called on every request. Server checks need the `guilds` scope, and role checks need `guilds` and `guilds.members.read`. See [Guild and Role Middleware](https://larascord.jakye.me/guild_middleware) for the details.
+Results are cached for 5 minutes, so Discord is not called on every request. Server checks need the `guilds` scope, and role checks need `guilds` and `guilds.members.read`. See [Guild and Role Middleware](https://larascord.valentinneaga.ro/guild_middleware) for the details.
 
 ## Documentation
-Configuration, events, the user resolver and everything else are covered in the [documentation](https://larascord.jakye.me).
+Configuration, events, the user resolver and everything else are covered in the [documentation](https://larascord.valentinneaga.ro).
 
 You can also see Larascord in action on [demo.jakye.me/larascord](https://demo.jakye.me/larascord).
 

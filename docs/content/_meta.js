@@ -22,6 +22,6 @@ export default {
   contact: {
     title: 'Contact ↗',
     type: 'page',
-    href: 'mailto:jakye@jakye.me',
+    href: 'mailto:valentin@valentinneaga.ro',
   },
 }
