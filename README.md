@@ -31,6 +31,10 @@ In order to ensure that the community is welcoming to everyone, please review an
 If you need to report a security vulnerability please read our [Security Policy](https://github.com/JakyeRU/Larascord/blob/main/.github/SECURITY.md).
 
 # License
-Larascord is open-sourced software licensed under the [MIT](https://github.com/JakyeRU/Larascord/blob/main/LICENSE) license.
+Larascord is open-sourced software licensed under the [Mozilla Public License 2.0](https://github.com/JakyeRU/Larascord/blob/main/LICENSE) (MPL-2.0).
+
+You can use Larascord in any project, open source or proprietary, without releasing your own code. If you modify Larascord's own files and distribute them, you must make those modified files available under the MPL-2.0.
+
+Versions up to and including v8.0.0 were released under the MIT license and remain available under those terms.
 
 If you encounter any other error(s), please open an issue on [GitHub](https://github.com/JakyeRU/Larascord/issues/new/choose).

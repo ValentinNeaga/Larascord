@@ -38,6 +38,7 @@ php artisan vendor:publish --provider="Jakyeru\Larascord\LarascordServiceProvide
 | `LARASCORD_LOGIN_ALIAS` | `false` | Whether to register a `/login` route named `login`. |
 | `LARASCORD_GUARD` | `web` | The guard Larascord logs the user in and out with. |
 | `LARASCORD_USER_MODEL` | `App\Models\User` | Your application's user model. |
+| `LARASCORD_CACHE_STORE` | default store | The cache store used by the guild and role middleware. |
 | `LARASCORD_DB_CONNECTION` | | The connection Larascord's tables live on. |
 | `LARASCORD_PROMPT` | `none` | Either `none` or `consent`. |
 
@@ -284,6 +285,23 @@ return [
         //     'role_id',
         //     'role_id',
         // ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Guild and Role Middleware
+    |--------------------------------------------------------------------------
+    |
+    | The "discord.guild" and "discord.role" middleware check the user's
+    | guilds and roles on every request, so access ends when the user
+    | leaves a guild or loses a role. Results are cached for "ttl"
+    | seconds and cleared whenever the user logs in again.
+    |
+    */
+
+    'access_cache' => [
+        'ttl' => 300,
+        'store' => env('LARASCORD_CACHE_STORE'),
     ],
 
     /*

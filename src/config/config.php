@@ -241,6 +241,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Guild and Role Middleware
+    |--------------------------------------------------------------------------
+    |
+    | The "discord.guild" and "discord.role" middleware check the user's
+    | guilds and roles on every request, so access ends when the user
+    | leaves a guild or loses a role. Results are cached for "ttl"
+    | seconds and cleared whenever the user logs in again.
+    |
+    */
+    'access_cache' => [
+        'ttl' => 300,
+        'store' => env('LARASCORD_CACHE_STORE'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Remember Me
     |--------------------------------------------------------------------------
     |

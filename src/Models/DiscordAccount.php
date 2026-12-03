@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Collection;
 use Jakyeru\Larascord\Services\DiscordService;
+use Jakyeru\Larascord\Support\GuildAccess;
 use Jakyeru\Larascord\Types\AccessToken;
 use Jakyeru\Larascord\Types\GuildMember;
 
@@ -240,6 +241,8 @@ class DiscordAccount extends Model
         if ($accessToken) {
             (new DiscordService())->revokeAccessToken($accessToken->refresh_token);
         }
+
+        app(GuildAccess::class)->forget($this);
 
         return (bool) $this->delete();
     }
