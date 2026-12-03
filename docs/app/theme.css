@@ -1,0 +1,74 @@
+/* Fonts */
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:is(code, kbd, pre, samp) {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-ligatures: none;
+}
+
+:is(h1, h2, h3) {
+  letter-spacing: -0.01em;
+}
+
+/* Logo: the light or dark version, following the theme */
+.logo {
+  display: flex;
+  align-items: center;
+  margin-inline-start: -10px;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+  margin-block: -6px;
+}
+
+.logo-dark,
+html.dark .logo-light {
+  display: none;
+}
+
+html.dark .logo-dark {
+  display: block;
+}
+
+/* The logo's gradient under the navbar */
+.nextra-navbar {
+  position: relative;
+}
+
+.nextra-navbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6aaef0, #c08ff2);
+}
+
+/* Active sidebar item */
+.nextra-sidebar a.x\:bg-primary-100 {
+  box-shadow: inset 3px 0 0 0 #8f9ff1;
+}
+
+/* Code blocks */
+.nextra-code > div:first-child {
+  border-radius: 10px 10px 0 0;
+}
+
+.nextra-code pre {
+  border-radius: 0 0 10px 10px;
+}
+
+.nextra-code pre:first-child {
+  border-radius: 10px;
+}
+
+html.dark .nextra-code > div:first-child {
+  background: #1c1f26;
+}
+
+html.dark .nextra-code pre {
+  background: #111318;
+}

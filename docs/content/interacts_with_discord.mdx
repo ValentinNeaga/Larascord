@@ -1,0 +1,326 @@
+import { Callout } from 'nextra/components'
+
+## What is InteractsWithDiscord Trait?
+The `InteractsWithDiscord.php` trait adds the `discordAccount` relationship and a set of methods that delegate to the linked [DiscordAccount](/discord_account).
+
+<Callout type="info">
+    The trait is optional. The same methods are available on the account itself, which can be retrieved with `DiscordAccount::forUser($user)`.
+</Callout>
+
+```php filename="app/Models/User.php" showLineNumbers {4, 8}
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Jakyeru\Larascord\Traits\InteractsWithDiscord;
+
+class User extends Authenticatable
+{
+    use InteractsWithDiscord;
+}
+```
+
+## discordAccount
+```php copy=false
+/**
+* Get the user's Discord account relationship.
+*
+* @return \Illuminate\Database\Eloquent\Relations\HasOne
+*/
+```
+
+## hasDiscordAccount
+```php copy=false
+/**
+* Determine whether the user has linked a Discord account.
+*
+* @return bool
+*/
+```
+
+## getDiscordTag
+<Callout type="info">
+    This method returns the user's tag in the format `username#discriminator`. For accounts migrated to the new username system, it returns the username, followed by the display name in brackets, for example `jakye (Jakye)`.
+</Callout>
+```php copy=false
+/**
+* Get the user's Discord tag.
+*
+* @return string|null
+*/
+```
+
+## getDiscordAccessToken
+<Callout type="info">
+    This method will try getting a new `access_token` using the `refresh_token` if the current `access_token` is expired.
+</Callout>
+```php copy=false
+/**
+* Get the user's Discord access token.
+*
+* @return Jakyeru\Larascord\Types\AccessToken|null
+*/
+```
+
+## unlinkDiscordAccount
+<Callout type="warning">
+    This method revokes the OAuth2 access token with Discord and deletes the row from `larascord_accounts`. The user is not deleted.
+</Callout>
+```php copy=false
+/**
+* Revoke the access token and unlink the user's Discord account.
+*
+* @return bool
+* @throws Illuminate\Http\Client\RequestException
+*/
+```
+
+## getDiscordConnections
+<Callout type="warning">
+    This method will make a request to Discord's API. It is recommended to cache the response.
+</Callout>
+```php copy=false
+/**
+* Get the user's connections.
+*
+* @return Illuminate\Support\Collection
+* @throws Illuminate\Http\Client\RequestException
+* @throws Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+use \Illuminate\Support\Facades\Log;
+
+$user = auth()->user();
+
+try {
+    $connections = $user->getDiscordConnections();
+
+    Log::info(json_encode($connections->first()));
+    /*
+      {
+        "type": "github",
+        "id": "36800842",
+        "name": "JakyeRU",
+        "visibility": true,
+        "friend_sync": false,
+        "show_activity": false,
+        "verified": true,
+        "two_way_link": false,
+        "metadata_visibility": 1
+      }
+    */
+ } catch (\Exception $exception) {
+    Log::error('Something went wrong.');
+ }
+```
+
+## getDiscordAvatar
+<Callout type="info">
+    This method generates the cdn url for user's avatars with a fallback image if the user does not have an avatar.
+</Callout>
+### Parameters
+<Callout type="info">
+    The `options` parameter is optional.
+</Callout>
+| Parameter             | Type   | Default | Description                                                                                       |
+|:----------------------|:-------|:--------|:--------------------------------------------------------------------------------------------------|
+| options               | array  | []      | Options for the image.                                                                            |
+| options.extension     | string | png     | Accepted image extensions: `png`, `jpg`, `jpeg`, `webp`, `gif`. Fallback image can only be `png`. |
+| options.size          | int    | 128     | Image size can be any power of two between 16 and 4096. Fallback image will be 256.               |
+| options.color         | int    | random  | Color of fallback image: 0:blue 1:gray 2:green 3:orange 4:red 5:magenta.                          |
+
+### Example
+```php showLineNumbers
+
+<img src="{{ Auth::user()->getDiscordAvatar(['extension' => 'webp', 'size' => 64, 'color' => 2]) }}" alt="{{ Auth::user()->getDiscordTag() }}" />
+/**
+* This will fetch the user's avatar with:
+* - webp extension (fallback image will be png).
+* - height and width of 64px (fallback image will 256x256).
+* - Color of the fallback image will be green.
+*/
+```
+
+## getDiscordGuilds
+<Callout type="warning">
+    This method will make a request to Discord's API. It is recommended to cache the response.
+</Callout>
+```php copy=false
+/**
+* Returns the user's guilds from Discord's API.
+*
+* @return Illuminate\Support\Collection
+* @throws Illuminate\Http\Client\RequestException
+* @throws Exception
+*/
+```
+
+### Parameters
+<Callout type="info">
+    The `withCounts` parameter is optional.
+</Callout>
+| Parameter     | Type   | Description                    |
+|:--------------|:-------|:-------------------------------|
+| withCounts    | bool   | Include member counts          |
+
+### Example
+```php showLineNumbers
+use \Illuminate\Support\Facades\Log;
+
+$user = auth()->user();
+
+try {
+    $guilds = $user->getDiscordGuilds(true);
+
+    Log::info(json_encode($guilds->first()));
+    /*
+      {
+        "id": "81384788765712384",
+        "name": "Discord API",
+        "icon": "a363a84e969bcbe1353eb2fdfb2e50e6",
+        "owner": false,
+        "permissions": 104189632,
+        "features": [
+          "ANIMATED_ICON",
+          "INVITE_SPLASH"
+        ],
+        "permissions_new": "110917634608832",
+        "approximate_member_count": 425,
+        "approximate_presence_count": 312
+      }
+    */
+ } catch (\Exception $exception) {
+    Log::error('Something went wrong.');
+ }
+```
+
+## getDiscordGuildMember
+<Callout type="warning">
+    This method will make a request to Discord's API. It is recommended to cache the response.
+</Callout>
+```php copy=false
+/**
+* Returns the user's guild member from Discord's API.
+*
+* @return Jakyeru\Larascord\Types\GuildMember|null
+* @throws Illuminate\Http\Client\RequestException
+* @throws Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+use \Illuminate\Support\Facades\Log;
+
+$user = auth()->user();
+
+try {
+    $guildMember = $user->getDiscordGuildMember('123456789012345678');
+
+    Log::info(json_encode($guildMember));
+    /*
+        {
+            "avatar": null,
+            "joined_at": "2023-01-04T09:26:07.172000Z",
+            "nick": "My Server Nickname",
+            "roles": [
+                "1082025544411000832"
+            ],
+            "deaf": false,
+            "mute": false
+        }
+    */
+ } catch (\Exception $exception) {
+    Log::error('Something went wrong.');
+ }
+```
+
+## joinDiscordGuild
+<Callout type="warning">
+    The bot's access token must be set in `.env` as `LARASCORD_ACCESS_TOKEN`.
+</Callout>
+<Callout type="info">
+    The bot must belong to the same application used for authorization and must be a member of the guild with `CREATE_INSTANT_INVITE` permission.
+</Callout>
+<Callout type="info">
+    The OAuth2 access token must have the `guilds.join` scope.
+</Callout>
+```php copy=false
+/**
+* Join a guild.
+*
+* @return Jakyeru\Larascord\Types\GuildMember|null
+* @throws Illuminate\Http\Client\RequestException
+* @throws Exception
+*/
+```
+
+### Parameters
+<Callout type="info">
+    The `options` parameter is optional.
+</Callout>
+| Parameter     | Type   | Description                    |
+|:--------------|:-------|:-------------------------------|
+| guildId       | string | The guild ID.                  |
+| options       | array  | The options.                   |
+| options.nick  | string | The nickname to give the user. |
+| options.roles | array  | The roles to give the user.    |
+| options.mute  | bool   | Whether to mute the user.      |
+| options.deaf  | bool   | Whether to deafen the user.    |
+
+### Example
+```php showLineNumbers
+use \Illuminate\Support\Facades\Log;
+
+$user = auth()->user();
+
+try {
+    $guildMember = $user->joinDiscordGuild('81384788765712384', [
+        'roles' => ['81384788765712384'],
+        'nick' => 'Test'
+    ]);
+
+    Log::info('Joined guild.');
+ } catch (\Exception $exception) {
+    Log::error('Something went wrong.');
+ }
+```
+
+## inDiscordGuild
+```php copy=false
+/**
+* Determine whether the user is a member of at least one of the given guilds.
+* The result is cached like the "discord.guild" middleware.
+*
+* @param string ...$guildIds
+* @return bool
+* @throws \Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+Gate::define('chat', fn (User $user) => $user->inDiscordGuild('81384788765712384'));
+```
+
+## hasDiscordRole
+```php copy=false
+/**
+* Determine whether the user has at least one of the given roles in a guild.
+* The result is cached like the "discord.role" middleware.
+*
+* @param string $guildId
+* @param string ...$roleIds
+* @return bool
+* @throws \Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+Gate::define('moderate', fn (User $user) => $user->hasDiscordRole('81384788765712384', '81384788765712385'));
+```
+
+See [Guild and Role Middleware](/guild_middleware) for how results are cached.

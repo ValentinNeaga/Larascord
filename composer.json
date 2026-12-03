@@ -2,6 +2,7 @@
     "name": "jakyeru/larascord",
     "description": "Larascord is a package that allows you to authenticate users in your Laravel application using Discord.",
     "license": "MPL-2.0",
+    "homepage": "https://larascord.valentinneaga.ro",
     "autoload": {
         "psr-4": {
             "Jakyeru\\Larascord\\": "src/"
