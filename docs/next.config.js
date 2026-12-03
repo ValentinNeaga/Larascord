@@ -1,7 +1,16 @@
-const withNextra = require('nextra')({
-  theme: 'nextra-theme-docs',
-  themeConfig: './theme.config.tsx',
+import nextra from 'nextra'
+
+const withNextra = nextra({
   defaultShowCopyCode: true,
 })
 
-module.exports = withNextra()
+export default withNextra({
+  agentRules: false,
+  devIndicators: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  turbopack: {
+    root: import.meta.dirname,
+  },
+})
