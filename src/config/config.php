@@ -177,6 +177,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Require a Verified Discord Account
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, only Discord accounts with a verified e-mail address can
+    | log in or be linked. Unverified accounts are rejected before a user
+    | is created. This requires the "email" scope.
+    |
+    */
+    'require_verified' => env('LARASCORD_REQUIRE_VERIFIED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Database
     |--------------------------------------------------------------------------
     |
@@ -312,6 +324,14 @@ return [
         ],
         'missing_email' => [
             'message' => 'Couldn\'t get your e-mail address.',
+            'redirect' => '/'
+        ],
+        'missing_email_scope' => [
+            'message' => 'The "email" scope is required to check that the Discord account is verified.',
+            'redirect' => '/'
+        ],
+        'unverified_account' => [
+            'message' => 'Verify the e-mail address of your Discord account, then log in again.',
             'redirect' => '/'
         ],
         'account_already_linked' => [

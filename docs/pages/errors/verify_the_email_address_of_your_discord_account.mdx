@@ -1,0 +1,8 @@
+## Verify the E-mail Address of Your Discord Account
+This error occurs when `require_verified` is enabled in `config/larascord.php` and the Discord account's e-mail address is not verified. The login is rejected before a user is created or a Discord account is linked.
+
+Resolutions:
+* Ask the user to verify the e-mail address of their Discord account in Discord's settings, then log in again.
+* Set `LARASCORD_REQUIRE_VERIFIED=false` in your `.env` file to allow unverified accounts.
+
+If the error says the `email` scope is required instead, add `email` to `LARASCORD_SCOPES`. Discord only reports whether an account is verified when the `email` scope is granted.

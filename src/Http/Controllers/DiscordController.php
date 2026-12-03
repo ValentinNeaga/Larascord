@@ -78,6 +78,10 @@ class DiscordController extends Controller
             return $this->throwError('missing_guilds_scope');
         }
 
+        if (config('larascord.require_verified', false) && !Larascord::hasScope('email')) {
+            return $this->throwError('missing_email_scope');
+        }
+
         try {
             $accessToken = (new DiscordService())->getAccessTokenFromCode($request->string('code')->toString());
         } catch (Exception $e) {
@@ -93,6 +97,10 @@ class DiscordController extends Controller
 
         if (Larascord::hasScope('email') && empty($discordUser->email)) {
             return $this->throwError('missing_email');
+        }
+
+        if (config('larascord.require_verified', false) && $discordUser->verified !== true) {
+            return $this->throwError('unverified_account');
         }
 
         if ($error = $this->verifyGuilds($accessToken)) {
