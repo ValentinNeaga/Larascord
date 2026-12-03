@@ -233,4 +233,20 @@ class AccessMiddlewareTest extends TestCase
 
         $this->actingAs($this->user())->get('/configured-roles')->assertOk();
     }
+
+    public function test_the_user_helpers_use_the_same_checks()
+    {
+        Http::fake([
+            'discord.com/api/users/@me/guilds/*/member' => Http::response(['avatar' => null, 'joined_at' => '2024-01-01T00:00:00+00:00', 'nick' => null, 'roles' => [self::ROLE], 'deaf' => false, 'mute' => false]),
+            'discord.com/api/users/@me/guilds' => Http::response([$this->guild(self::GUILD)]),
+        ]);
+        $user = $this->user();
+
+        $this->assertTrue($user->inDiscordGuild(self::GUILD));
+        $this->assertFalse($user->inDiscordGuild('999'));
+        $this->assertTrue($user->hasDiscordRole(self::GUILD, self::ROLE));
+        $this->assertFalse($user->hasDiscordRole(self::GUILD, '999'));
+
+        Http::assertSentCount(2);
+    }
 }

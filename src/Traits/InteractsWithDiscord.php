@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Collection;
 use Jakyeru\Larascord\Models\DiscordAccount;
+use Jakyeru\Larascord\Support\GuildAccess;
 use Jakyeru\Larascord\Types\AccessToken;
 use Jakyeru\Larascord\Types\GuildMember;
 
@@ -94,6 +95,30 @@ trait InteractsWithDiscord
     public function getDiscordConnections(): Collection
     {
         return $this->requireDiscordAccount()->getConnections();
+    }
+
+    /**
+     * Determine whether the user is a member of at least one of the given guilds.
+     * The result is cached like the "discord.guild" middleware.
+     *
+     * @throws Exception
+     */
+    public function inDiscordGuild(string ...$guildIds): bool
+    {
+        return (bool) array_intersect($guildIds, app(GuildAccess::class)->guildIds($this->requireDiscordAccount()));
+    }
+
+    /**
+     * Determine whether the user has at least one of the given roles in a guild.
+     * The result is cached like the "discord.role" middleware.
+     *
+     * @throws Exception
+     */
+    public function hasDiscordRole(string $guildId, string ...$roleIds): bool
+    {
+        $roles = app(GuildAccess::class)->roleIds($this->requireDiscordAccount(), $guildId);
+
+        return $roles !== null && array_intersect($roleIds, $roles);
     }
 
     /**
