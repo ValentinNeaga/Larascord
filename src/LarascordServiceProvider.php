@@ -2,9 +2,13 @@
 
 namespace Jakyeru\Larascord;
 
+use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
 use Jakyeru\Larascord\Contracts\ResolvesUsers;
+use Jakyeru\Larascord\Http\Middleware\EnsureDiscordGuild;
+use Jakyeru\Larascord\Http\Middleware\EnsureDiscordRole;
 use Jakyeru\Larascord\Resolvers\UserResolver;
+use Jakyeru\Larascord\Support\GuildAccess;
 
 class LarascordServiceProvider extends ServiceProvider
 {
@@ -24,6 +28,7 @@ class LarascordServiceProvider extends ServiceProvider
 
         $this->app->singleton(Larascord::class);
         $this->app->bind(ResolvesUsers::class, UserResolver::class);
+        $this->app->singleton(GuildAccess::class);
     }
 
     /*
@@ -36,7 +41,19 @@ class LarascordServiceProvider extends ServiceProvider
             $this->registerPublishing();
         }
 
+        $this->registerMiddleware();
         $this->registerRoutes();
+    }
+
+    /*
+     * Register the middleware aliases.
+     */
+    protected function registerMiddleware(): void
+    {
+        $router = $this->app->make(Router::class);
+
+        $router->aliasMiddleware('discord.guild', EnsureDiscordGuild::class);
+        $router->aliasMiddleware('discord.role', EnsureDiscordRole::class);
     }
 
     /*

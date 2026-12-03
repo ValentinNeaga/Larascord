@@ -10,6 +10,7 @@ use Jakyeru\Larascord\Events\DiscordAccountCreated;
 use Jakyeru\Larascord\Events\DiscordAccountLinked;
 use Jakyeru\Larascord\Events\DiscordAccountUpdated;
 use Jakyeru\Larascord\Models\DiscordAccount;
+use Jakyeru\Larascord\Support\GuildAccess;
 use Jakyeru\Larascord\Types\AccessToken;
 use Jakyeru\Larascord\Types\User;
 
@@ -144,6 +145,8 @@ class Larascord
     public function storeAccessToken(DiscordAccount $account, AccessToken $accessToken): void
     {
         $account->accessToken()->updateOrCreate([], $accessToken->toArray());
+
+        app(GuildAccess::class)->forget($account);
     }
 
     /**
