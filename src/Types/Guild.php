@@ -27,7 +27,7 @@ class Guild
     /**
      * The permissions of the user in the guild.
      *
-     * @deprecated Use $permissions_new instead.
+     * @deprecated Use $permissions_new instead. It holds the same value as a string.
      */
     public int $permissions;
 
@@ -37,7 +37,8 @@ class Guild
     public array $features;
 
     /*
-     * The permissions of the user in the guild.
+     * The permissions of the user in the guild, as a string.
+     * Newer API versions only send "permissions", which is used when "permissions_new" is missing.
      */
     public string $permissions_new;
 
@@ -60,9 +61,9 @@ class Guild
         $this->name = $data->name;
         $this->icon = $data->icon;
         $this->owner = $data->owner;
-        $this->permissions = $data->permissions;
+        $this->permissions = (int) $data->permissions;
         $this->features = $data->features;
-        $this->permissions_new = $data->permissions_new;
+        $this->permissions_new = (string) ($data->permissions_new ?? $data->permissions);
         $this->approximate_member_count = $data->approximate_member_count ?? null;
         $this->approximate_presence_count = $data->approximate_presence_count ?? null;
     }
