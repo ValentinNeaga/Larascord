@@ -10,7 +10,7 @@
   "configuration": "Configuration",
   "events": "Larascord Events",
   "routes": "Routes",
-  "middleware": "Guild and Role Middleware",
+  "guild_middleware": "Guild and Role Middleware",
   "errors": "Possible Errors",
   "api_separator": {
     "title": "API",
