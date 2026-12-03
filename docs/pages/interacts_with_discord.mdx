@@ -287,3 +287,40 @@ try {
     Log::error('Something went wrong.');
  }
 ```
+
+## inDiscordGuild
+```php copy=false
+/**
+* Determine whether the user is a member of at least one of the given guilds.
+* The result is cached like the "discord.guild" middleware.
+*
+* @param string ...$guildIds
+* @return bool
+* @throws \Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+Gate::define('chat', fn (User $user) => $user->inDiscordGuild('81384788765712384'));
+```
+
+## hasDiscordRole
+```php copy=false
+/**
+* Determine whether the user has at least one of the given roles in a guild.
+* The result is cached like the "discord.role" middleware.
+*
+* @param string $guildId
+* @param string ...$roleIds
+* @return bool
+* @throws \Exception
+*/
+```
+
+### Example
+```php showLineNumbers
+Gate::define('moderate', fn (User $user) => $user->hasDiscordRole('81384788765712384', '81384788765712385'));
+```
+
+See [Guild and Role Middleware](/middleware) for how results are cached.
